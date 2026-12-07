@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""This repository's caller for the land reviewer (report only).
+"""This repository's caller for the land reviewer.
 
 The reviewer lives in Forge (outputs/claude-code/governance/land-review). This file only finds it
 and runs it against this worktree, so `.agents/repository-policy.json` can name a path inside the
-repository. It never stops a land: every path out of here is exit 0. The same file is used in
-every repository; the copy to change is Forge's `caller.py`.
+repository. It passes on one exit only: GATE_EXIT (4), the reviewer's refusal while an important
+finding on the branch has no verdict. Every other way out is exit 0, so a missing, failing or slow
+reviewer never stops a land. The policy lives in the runner; this copy should not need to change
+again. The same file is used in every repository; the copy to change is Forge's `caller.py`.
 """
 import subprocess
 import sys
 from pathlib import Path
 
+GATE_EXIT = 4
 SKILL = Path("outputs") / "claude-code" / "governance" / "land-review" / "land_review.py"
 
 
@@ -33,7 +36,9 @@ def main() -> int:
         if runner is None:
             print("land-review: Forge's runner was not found from here; the land goes on unreviewed")
             return 0
-        subprocess.run([sys.executable, str(runner), "--root", str(top)], timeout=700)
+        r = subprocess.run([sys.executable, str(runner), "--root", str(top)], timeout=700)
+        if r.returncode == GATE_EXIT:
+            return GATE_EXIT
     except Exception as e:
         print(f"land-review: could not run ({type(e).__name__}); the land goes on unreviewed")
     return 0
