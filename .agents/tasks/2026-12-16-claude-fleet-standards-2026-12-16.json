@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-16-claude-fleet-standards-2026-12-16",
+  "provider": "claude",
+  "status": "complete",
+  "branch": "agent/claude/2026-12-16-fleet-standards-2026-12-16",
+  "worktree": "../intent-site-wt-2026-12-16-fleet-standards-2026-12-16",
+  "base_commit": "5c3ff4b",
+  "objective": "Close fleet-bar gaps TST-2, STD-1, CTX-1, STD-2: test gate at land, product class, folder indexes, banned glyphs",
+  "owned_paths": [
+    "tools",
+    "tests",
+    ".agents/repository-policy.json",
+    "CONTEXT.md",
+    "CLAUDE.md",
+    "scripts/CONTEXT.md",
+    "tasks/CONTEXT.md",
+    "posts/CONTEXT.md",
+    ".intent/CONTEXT.md"
+  ],
+  "started": "2026-12-16T12:25:39-05:00",
+  "handoff": ".agents/handoffs/2026-12-16-claude-fleet-standards-2026-12-16.md",
+  "landed": "2026-12-16T12:32:44-05:00"
+}

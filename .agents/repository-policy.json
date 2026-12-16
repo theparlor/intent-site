@@ -7,6 +7,7 @@
   "non_durable_path_scan_suffixes": [".py", ".sh", ".json", ".yaml", ".yml", ".toml", ".cfg", ".ini"],
   "ask_paths": [],
   "pre_land": [
+    {"name": "tests (blocklist, witness emit, guards)", "run": ["{python}", "tools/run_tests.py"], "timeout_s": 180},
     {"name": "land review (verdict gate)", "run": ["{python}", "tools/land_review.py"], "timeout_s": 720}
   ]
 }
