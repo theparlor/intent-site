@@ -1,0 +1,13 @@
+{
+  "id": "2026-12-15-claude-fix-evolves-grep-wt",
+  "provider": "claude",
+  "status": "complete",
+  "branch": "agent/claude/2026-12-15-fix-evolves-grep-wt",
+  "worktree": "../intent-site-wt-2026-12-15-fix-evolves-grep-wt",
+  "base_commit": "2940bb9",
+  "objective": "",
+  "owned_paths": [],
+  "started": "2026-12-15T21:44:17-05:00",
+  "handoff": ".agents/handoffs/2026-12-15-claude-fix-evolves-grep-wt.md",
+  "landed": "2026-12-15T21:54:15-05:00"
+}

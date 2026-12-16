@@ -133,7 +133,7 @@ fi
 
 # Sanity guard: intent-site appears in many Core .md docs. If the broad scan
 # returns near-nothing, the search did not actually run -- fail closed.
-broad="$(grep -rniE 'intent-site' "$ROOT" --include='*.md' --exclude-dir='.git' 2>/dev/null | wc -l | tr -d ' ')"
+broad="$(grep -rniE 'intent-site' "$ROOT" --include='*.md' --exclude-dir='.git' --exclude-dir='*-wt-*' 2>/dev/null | wc -l | tr -d ' ')"
 if [ "${broad:-0}" -lt 5 ]; then
   echo "ERROR: catch-net sanity check failed -- only ${broad:-0} 'intent-site' matches under $ROOT (expected many)." >&2
   echo "The search is broken (tool/path); refusing to report a false OK." >&2
@@ -151,6 +151,7 @@ fi
 matches="$(grep -rniE 'intent-site' "$ROOT" \
   --include='*.md' \
   --exclude-dir='.git' \
+  --exclude-dir='*-wt-*' \
   --exclude-dir='.intent' \
   --exclude-dir='archive' \
   --exclude-dir='journal' \
